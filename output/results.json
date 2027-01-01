@@ -1,0 +1,651 @@
+{
+  "summary": {
+    "messages": 24,
+    "drafts_for_review": 6,
+    "human_review_without_draft": 18,
+    "sent": 0,
+    "routes": {
+      "cancellation": 1,
+      "complaint": 3,
+      "dispatch": 3,
+      "follow_up": 2,
+      "installation": 1,
+      "privacy": 1,
+      "refund": 2,
+      "safety": 1,
+      "sales": 1,
+      "service_status": 6,
+      "ticket_clarification": 1,
+      "ticket_lookup": 1,
+      "vendor_finance": 1
+    }
+  },
+  "messages": [
+    {
+      "message_id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "priority": "high",
+      "route": "dispatch",
+      "decision": "human_review",
+      "reason": "Dispatch/arrival issue rather than a simple status lookup.",
+      "next_action": "Verify current technician assignment and ETA with dispatch; do not infer a live arrival from the scheduled slot.",
+      "ticket_refs": [
+        "SR-40112"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40112",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 62.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [
+        "m07",
+        "m15"
+      ],
+      "draft": null,
+      "risk_flags": [
+        "dispatch"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "priority": "normal",
+      "route": "refund",
+      "decision": "human_review",
+      "reason": "Refund or return question; no order/refund system supplied.",
+      "next_action": "Check authenticated order, return and payment records. Confirm only verified refund status.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 75.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "refund"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "priority": "high",
+      "route": "complaint",
+      "decision": "human_review",
+      "reason": "Complaint, repeat failure, conduct or legal escalation signal.",
+      "next_action": "Review history with a supervisor; investigate and respond personally. Do not promise resolution or assert policy without evidence.",
+      "ticket_refs": [
+        "SR-39877"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-39877",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 91.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "complaint"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "priority": "high",
+      "route": "dispatch",
+      "decision": "human_review",
+      "reason": "Dispatch/arrival issue rather than a simple status lookup.",
+      "next_action": "Verify current technician assignment and ETA with dispatch; do not infer a live arrival from the scheduled slot.",
+      "ticket_refs": [
+        "SR-40130"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40130",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null,
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 107.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "dispatch"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "priority": "normal",
+      "route": "service_status",
+      "decision": "draft_for_review",
+      "reason": "Simple status query with one exact ticket and a usable snapshot.",
+      "next_action": "Verify sender entitlement, refresh live ticket and edit/approve this draft. Never send from the replay.",
+      "ticket_refs": [
+        "SR-40087"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40087",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 125.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": "Hello, the service record for SR-40087 (as of 11 Dec 2026 07:00 +0530) lists a visit on 12 Dec 2026, 14:00–17:00. This is the scheduled window, not a confirmed arrival time. Thank you, Kelvin Support",
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "priority": "normal",
+      "route": "vendor_finance",
+      "decision": "human_review",
+      "reason": "Supplier payment request, not a customer service status query.",
+      "next_action": "Route to Accounts Payable; verify invoice and supplier independently.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 140.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "vendor_finance"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "priority": "high",
+      "route": "dispatch",
+      "decision": "human_review",
+      "reason": "Dispatch/arrival issue rather than a simple status lookup.",
+      "next_action": "Verify current technician assignment and ETA with dispatch; do not infer a live arrival from the scheduled slot.",
+      "ticket_refs": [
+        "SR-40112"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40112",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 161.0,
+      "related_earlier_message_ids": [
+        "m01"
+      ],
+      "related_message_ids": [
+        "m01",
+        "m15"
+      ],
+      "draft": null,
+      "risk_flags": [
+        "dispatch"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "priority": "high",
+      "route": "privacy",
+      "decision": "human_review",
+      "reason": "Identity or other sensitive information in message.",
+      "next_action": "Restrict access; follow the approved secure-document and retention process. Do not forward the raw text to a model.",
+      "ticket_refs": [
+        "SR-40141"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40141",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null,
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 182.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "privacy"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "priority": "normal",
+      "route": "service_status",
+      "decision": "draft_for_review",
+      "reason": "Simple status query with one exact ticket and a usable snapshot.",
+      "next_action": "Verify sender entitlement, refresh live ticket and edit/approve this draft. Never send from the replay.",
+      "ticket_refs": [
+        "SR-40155"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40155",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 198.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": "Hello, the service record for SR-40155 (as of 11 Dec 2026 07:00 +0530) lists a visit on 15 Dec 2026, 10:00–13:00. This is the scheduled window, not a confirmed arrival time. Thank you, Kelvin Support",
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "priority": "normal",
+      "route": "service_status",
+      "decision": "draft_for_review",
+      "reason": "Simple status query with one exact ticket and a usable snapshot.",
+      "next_action": "Verify sender entitlement, refresh live ticket and edit/approve this draft. Never send from the replay.",
+      "ticket_refs": [
+        "SR-40102"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40102",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null,
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 213.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": "Hello, the record for SR-40102 (as of 11 Dec 2026 07:00 +0530) indicates that a part is awaited. There is no visit date listed in that record. Thank you, Kelvin Support",
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "priority": "urgent",
+      "route": "safety",
+      "decision": "human_review",
+      "reason": "Possible appliance safety incident.",
+      "next_action": "Escalate to the safety lead immediately. Use the approved safety procedure; do not suggest continued use.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 239.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "safety"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "priority": "high",
+      "route": "follow_up",
+      "decision": "human_review",
+      "reason": "Other inbox messages reference this ticket; draft held until thread/sender is verified.",
+      "next_action": "Review linked messages together, verify identity and refresh the live ticket before composing one appropriate response.",
+      "ticket_refs": [
+        "SR-40099"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40099",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 254.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [
+        "m22"
+      ],
+      "draft": null,
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "priority": "high",
+      "route": "cancellation",
+      "decision": "human_review",
+      "reason": "Request changes a service booking.",
+      "next_action": "Verify identity and booking, check cancellation policy and update via the authorized system. No cancellation has been performed.",
+      "ticket_refs": [
+        "SR-40126"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40126",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 280.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "cancellation"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "priority": "normal",
+      "route": "ticket_clarification",
+      "decision": "human_review",
+      "reason": "Malformed or ambiguous service ticket reference.",
+      "next_action": "Ask for the complete reference and verify customer identity; do not guess which ticket they meant.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": true,
+      "ticket_evidence": null,
+      "export_age_minutes": 305.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "priority": "high",
+      "route": "complaint",
+      "decision": "human_review",
+      "reason": "Complaint, repeat failure, conduct or legal escalation signal.",
+      "next_action": "Review history with a supervisor; investigate and respond personally. Do not promise resolution or assert policy without evidence.",
+      "ticket_refs": [
+        "SR-40112"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40112",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 322.0,
+      "related_earlier_message_ids": [
+        "m01",
+        "m07"
+      ],
+      "related_message_ids": [
+        "m01",
+        "m07"
+      ],
+      "draft": null,
+      "risk_flags": [
+        "complaint"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "priority": "low",
+      "route": "sales",
+      "decision": "human_review",
+      "reason": "Sales outreach rather than a service request.",
+      "next_action": "Route to the commercial inbox or archive after reviewer confirmation; no customer reply needed.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 348.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "sales"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "priority": "normal",
+      "route": "service_status",
+      "decision": "draft_for_review",
+      "reason": "Simple status query with one exact ticket and a usable snapshot.",
+      "next_action": "Verify sender entitlement, refresh live ticket and edit/approve this draft. Never send from the replay.",
+      "ticket_refs": [
+        "SR-40144"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40144",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 370.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": "Hello, the service record for SR-40144 (as of 11 Dec 2026 07:00 +0530) lists a visit on 12 Dec 2026, 14:00–17:00. This is the scheduled window, not a confirmed arrival time. Thank you, Kelvin Support",
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "priority": "normal",
+      "route": "refund",
+      "decision": "human_review",
+      "reason": "Refund or return question; no order/refund system supplied.",
+      "next_action": "Check authenticated order, return and payment records. Confirm only verified refund status.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 396.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "refund"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "priority": "normal",
+      "route": "service_status",
+      "decision": "draft_for_review",
+      "reason": "Simple status query with one exact ticket and a usable snapshot.",
+      "next_action": "Verify sender entitlement, refresh live ticket and edit/approve this draft. Never send from the replay.",
+      "ticket_refs": [
+        "SR-40118"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40118",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 422.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": "Hello, the service record for SR-40118 (as of 11 Dec 2026 07:00 +0530) lists a visit on 13 Dec 2026, 10:00–13:00. This is the scheduled window, not a confirmed arrival time. Thank you, Kelvin Support",
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "priority": "high",
+      "route": "complaint",
+      "decision": "human_review",
+      "reason": "Complaint, repeat failure, conduct or legal escalation signal.",
+      "next_action": "Review history with a supervisor; investigate and respond personally. Do not promise resolution or assert policy without evidence.",
+      "ticket_refs": [
+        "SR-40093"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40093",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 445.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "complaint"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "priority": "normal",
+      "route": "ticket_lookup",
+      "decision": "human_review",
+      "reason": "Exact service ticket not present in this export.",
+      "next_action": "Look up the exact reference in the live system or clarify with the customer. Missing from the export does not mean invalid.",
+      "ticket_refs": [
+        "SR-40160"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 481.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "priority": "high",
+      "route": "follow_up",
+      "decision": "human_review",
+      "reason": "An earlier message references the same ticket; sender/thread identity is unavailable.",
+      "next_action": "Review linked messages together and verify sender/thread before replying; check the live ticket and avoid duplicate replies.",
+      "ticket_refs": [
+        "SR-40099"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40099",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 510.0,
+      "related_earlier_message_ids": [
+        "m12"
+      ],
+      "related_message_ids": [
+        "m12"
+      ],
+      "draft": null,
+      "risk_flags": [],
+      "send": false
+    },
+    {
+      "message_id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "priority": "normal",
+      "route": "installation",
+      "decision": "human_review",
+      "reason": "New installation request; booking workflow not in export.",
+      "next_action": "Use the approved installation and eligibility process; request only necessary details through the authorized channel.",
+      "ticket_refs": [],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": null,
+      "export_age_minutes": 552.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": null,
+      "risk_flags": [
+        "installation"
+      ],
+      "send": false
+    },
+    {
+      "message_id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "priority": "normal",
+      "route": "service_status",
+      "decision": "draft_for_review",
+      "reason": "Simple status query with one exact ticket and a usable snapshot.",
+      "next_action": "Verify sender entitlement, refresh live ticket and edit/approve this draft. Never send from the replay.",
+      "ticket_refs": [
+        "SR-40133"
+      ],
+      "malformed_ticket_ref": false,
+      "ticket_evidence": {
+        "ticket": "SR-40133",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30",
+        "schedule_fields_valid": true
+      },
+      "export_age_minutes": 580.0,
+      "related_earlier_message_ids": [],
+      "related_message_ids": [],
+      "draft": "Namaste, ticket SR-40133 ke liye 11 Dec 2026 07:00 +0530 ke record mein service 14 Dec 2026, 14:00 se 17:00 tak scheduled hai. Yeh scheduled slot hai, technician ke pahunchne ka confirmed time nahi. Dhanyavaad, Kelvin Support",
+      "risk_flags": [],
+      "send": false
+    }
+  ]
+}
