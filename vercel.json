@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo No dependencies required",
+  "buildCommand": "echo Serving generated inbox review",
+  "outputDirectory": "output",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/review.html"
+    }
+  ]
+}
